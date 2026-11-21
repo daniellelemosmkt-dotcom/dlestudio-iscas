@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca da Imersão Claude | 21/11</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E1C1D">
+<link rel="icon" href="../img/selo-dl-magenta.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Advercase";src:url(../grade/fontes/Advercase-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--mag:#8B083F;--gelo:#FFFFFF;--graf:#292929;--suave:#6B6266;--linha:#E7E7EA;--papel:#FFFFFF;--areia:#E6D3B8;--noite:#1E1C1D}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--gelo);color:var(--graf);font:400 16px/1.6 Poppins,"Segoe UI",Arial,sans-serif}
+img{max-width:100%}
+b{font-weight:600}
+svg,img{flex:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px;position:relative}
+.faixa{position:relative;padding:72px 0 80px}
+.faixa.curta{padding:44px 0 48px}
+.clara{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#FFFFFF}
+.escura{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(rgba(24,22,23,.55),rgba(24,22,23,.7)),url(../materiais/img/fundo-escuro.webp) center/cover fixed,var(--noite);color:#F4F0EA}
+#prompts.escura{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(rgba(24,22,23,.5),rgba(24,22,23,.72)),url(../materiais/img/fundo-escuro2.webp) center/cover fixed,var(--noite)}
+@media (max-width:820px){.escura,#prompts.escura{background-attachment:scroll}}
+/* ícones reais em azulejo */
+.tile,.i-tile,.abre-tile,.dl-tile,.f-tile,.gr-tile,.gl-tile,.m-tile{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#fff;border-radius:8px;box-shadow:0 1px 1px rgba(41,41,41,.08),0 6px 14px rgba(41,41,41,.12);flex:none}
+.escuro{background:#2B2627}
+.uz-chip{display:inline-block;background:#0B1A33;color:#fff;font-weight:700;letter-spacing:.02em;border-radius:5px;padding:3px 6px;line-height:1.2}
+/* topo */
+.hero{position:relative;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#F1F1F1;min-height:560px;display:flex;align-items:center}
+.hero-foto{position:absolute;right:0;top:0;height:100%;width:54%;object-fit:cover;object-position:50% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero-in{width:100%;padding-top:64px;padding-bottom:64px}
+.hero-in>*{max-width:400px}
+.eb{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mag);margin:0}
+h1{font-family:Advercase,Georgia,serif;font-weight:700;font-size:clamp(3rem,12vw,5rem);line-height:.95;margin:.6rem 0 1.1rem}
+h1 mark{background:var(--mag);color:#fff;padding:0 .12em .04em;border-radius:4px}
+.lead{font-size:1.06rem;margin:0;color:#3D393A}
+@media (max-width:700px){.hero{display:block;min-height:0}.hero-foto{position:relative;width:100%;height:420px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}.hero-in{padding-top:0;padding-bottom:48px;margin-top:-40px}}
+.faixa-eb{margin:0 0 16px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#C9BEB8}
+.indice{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.indice a{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--papel);color:var(--graf);text-decoration:none;border-radius:6px;padding:16px 16px 18px;min-height:178px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px rgba(0,0,0,.28);transition:transform .2s}
+.indice a:hover{transform:translateY(-3px)}
+.i-tile{width:54px;height:54px;margin-bottom:auto}
+.i-n{font-family:Advercase,Georgia,serif;color:var(--mag);font-size:1rem;margin-top:14px}
+.indice b{font-family:Advercase,Georgia,serif;font-size:1.3rem;line-height:1.08}
+.indice small{color:var(--suave);font-size:.8rem;line-height:1.3;margin-top:4px}
+@media (max-width:760px){.indice{grid-template-columns:1fr 1fr}.indice a:last-child{grid-column:1/-1}}
+a:focus-visible,.cp:focus-visible,.ex:focus-visible,summary:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+/* mapa */
+.mapa{margin-top:16px;background:var(--papel);color:var(--graf);border-radius:6px;padding:22px 22px 20px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px rgba(0,0,0,.28)}
+.mapa-eb{margin:0 0 14px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mag)}
+.m-flux{display:flex;align-items:flex-start;gap:10px}
+.m-it{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
+.m-tile{width:50px;height:50px;margin-bottom:8px}
+.m-it b{font-family:Advercase,Georgia,serif;font-size:1.15rem;font-weight:700} .m-it small{color:var(--suave);font-size:.82rem}
+.m-seta{color:var(--mag);font-size:1.4rem;margin-top:12px}
+.m-dentro{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--linha)}
+.m-dentro>span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--suave);margin-right:4px}
+.m-dentro em,.precisa em{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:500;background:#F4F4F6;border-radius:3px;padding:5px 10px}
+.m-nota{margin:14px 0 0;font-size:.92rem;color:#3D393A}
+.m-leva{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;padding:14px 16px;background:#F4F4F6;border-left:4px solid var(--mag);border-radius:0 4px 4px 0;font-size:.98rem}
+@media (max-width:600px){.m-flux{flex-direction:column}.m-it{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}.m-tile{margin:0}.m-it small{flex-basis:100%;padding-left:62px;margin-top:-14px}.m-seta{transform:rotate(90deg);margin:0 0 0 14px}}
+/* abertura de parte */
+.abre{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1.5px solid currentColor;padding-bottom:22px;margin-bottom:28px}
+.abre-eb{display:flex;align-items:flex-end;gap:14px;margin:0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.75}
+.abre-n{font-family:Advercase,Georgia,serif;font-size:3.6rem;letter-spacing:0;line-height:.78;color:var(--mag);opacity:1}
+.escura .abre-n{color:#E9A9C2}
+.abre h2{font-family:Advercase,Georgia,serif;font-weight:700;font-size:clamp(2.4rem,9vw,3.6rem);line-height:1;margin:.7rem 0 .5rem}
+.abre-sub{margin:0 0 14px;max-width:520px;font-size:1rem;opacity:.85}
+.abre-tile{min-width:96px;height:96px;padding:0 18px;gap:10px;border-radius:10px;transform:translateY(6px) rotate(-3deg);box-shadow:0 2px 3px rgba(0,0,0,.12),0 18px 34px rgba(0,0,0,.22)}
+@media (max-width:520px){.abre-tile{min-width:68px;height:68px;padding:0 12px;align-self:flex-start}.abre-tile svg,.abre-tile img{width:34px;height:34px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px} .chips span{font-size:.8rem;font-weight:500;border:1px solid var(--linha);border-radius:3px;padding:4px 10px;background:var(--papel);color:var(--graf)}
+/* passos */
+.passo,.func,.erros,.como{background:var(--papel);color:var(--graf);border:1px solid var(--linha);border-radius:6px;padding:24px 22px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(41,41,41,.08),0 10px 28px rgba(41,41,41,.08)}
+.escura .passo,.escura .erros{box-shadow:0 1px 2px rgba(0,0,0,.25),0 16px 36px rgba(0,0,0,.3)}
+.p-cab{display:flex;align-items:center;gap:14px}
+.p-n{flex:none;width:40px;height:40px;background:var(--mag);border-radius:4px;color:#fff;display:grid;place-items:center;font-family:Advercase,Georgia,serif;font-size:1.2rem;padding-top:2px}
+.passo h3,.func h3,.como h3{font-family:Advercase,Georgia,serif;font-weight:700;font-size:1.45rem;line-height:1.1;margin:0}
+.p-txt{margin:12px 0 0;font-size:1rem}
+.palco{margin-top:18px;border-radius:4px;padding:26px 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#EEEEF1;overflow:hidden}
+.palco.solto{background:none;padding:6px 0 4px}
+.escala{width:460px;margin:0 auto;transform-origin:top left} .escala>.tl-zap,.escala>.tl-cel{margin:0 auto}
+.mini{margin:14px 0 0;padding:0;list-style:none;counter-reset:m;display:grid;gap:8px}
+.mini li{counter-increment:m;position:relative;padding-left:32px;font-size:.96rem}
+.mini li::before{content:counter(m);position:absolute;left:0;top:2px;width:22px;height:22px;border:1.5px solid var(--mag);color:var(--mag);border-radius:3px;display:grid;place-items:center;font:700 .72rem Poppins,sans-serif}
+.onde{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border:1px dashed #D6D6DB;border-radius:4px;background:#FAFAFB}
+.onde p{margin:0;font-size:.95rem}
+/* como funciona */
+.como-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.como-g div{background:#F4F4F6;border-radius:4px;padding:14px}
+.como-g span{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--mag);color:#fff;border-radius:4px;font-family:Advercase,Georgia,serif;margin-bottom:6px}
+.como-g b{display:block;font-family:Advercase,Georgia,serif;font-size:1.15rem} .como-g p{margin:4px 0 0;font-size:.9rem;color:#3D393A}
+.como-n{margin:12px 0 0;font-size:.88rem;color:var(--suave)}
+@media (max-width:600px){.como-g{grid-template-columns:1fr}}
+/* prompt */
+.pr{background:#262324;color:#F4F0EA;border-radius:6px;padding:14px 16px 16px;margin-top:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.pr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #3E3A3B}
+.pr-top div{display:flex;flex-direction:column;line-height:1.3}
+.pr-top b{font-size:.92rem;color:#fff} .pr-top span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#E9A9C2;margin-top:3px}
+.cp{flex:none;font:600 .84rem Poppins,sans-serif;background:var(--mag);color:#fff;border:0;border-radius:4px;padding:8px 18px;cursor:pointer;min-height:40px}
+.cp:hover{background:#A10A4A}
+.pr pre{margin:0;white-space:pre-wrap;font:400 .94rem/1.62 Poppins,sans-serif} .pr pre i{font-style:normal;color:var(--areia);border-bottom:1px dashed rgba(230,211,184,.6)}
+.pr pre i.ok{color:#fff;border-bottom-color:#E9A9C2}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.exs span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--suave);margin-right:4px}
+.ex{font:500 .86rem Poppins,sans-serif;background:var(--papel);color:var(--graf);border:1px solid #D6D6DB;border-radius:4px;padding:7px 12px;cursor:pointer}
+.ex:hover,.ex.on{border-color:var(--mag);color:var(--mag)}
+/* avisos */
+.av{display:flex;gap:12px;align-items:center;background:#F4F4F6;border-radius:4px;padding:12px 16px;margin-top:12px;color:var(--graf)}
+.av p{margin:0;font-size:.95rem} .av b{color:var(--mag)}
+.av.forte{background:var(--papel);border-left:4px solid var(--mag);margin-bottom:18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+/* downloads */
+.dls{display:grid;gap:10px;margin-top:16px}
+.dl{display:flex;align-items:center;gap:14px;background:#F7F7F9;border:1px solid var(--linha);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--graf);transition:border-color .2s,transform .2s}
+.dl:hover{border-color:var(--graf);transform:translateY(-1px)}
+.dl-tile{width:54px;height:54px}
+.dl-tx{flex:1;display:flex;flex-direction:column;line-height:1.3} .dl-tx b{font-size:1.04rem} .dl-tx small{color:var(--suave);font-size:.84rem}
+.dl-bt{flex:none;background:var(--mag);color:#fff;font-weight:600;font-size:.84rem;border-radius:4px;padding:8px 14px}
+/* rotinas */
+.func{padding:26px 22px 10px}
+.f-top{display:flex;gap:16px;align-items:center}
+.f-tile{min-width:68px;height:68px;padding:0 12px;gap:8px}
+.f-hora{display:inline-block;background:var(--graf);color:var(--gelo);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;border-radius:3px;padding:4px 9px;margin-bottom:6px}
+.f-faz{margin:6px 0 0;color:#3D393A}
+.precisa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px;padding:12px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.precisa>span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--suave);margin-right:4px}
+.ets{display:grid}
+.et{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:18px 0;border-bottom:1px dashed var(--linha)}
+.et:last-child{border-bottom:0}
+.et-n{width:34px;height:34px;border:1.5px solid var(--mag);color:var(--mag);border-radius:4px;display:grid;place-items:center;font-family:Advercase,Georgia,serif;font-size:1.05rem;padding-top:2px}
+.et-c{min-width:0} .et-c h4{font-family:Advercase,Georgia,serif;font-size:1.2rem;margin:4px 0 0;line-height:1.1} .et-c p{margin:8px 0 0}
+.et-c .palco{margin-top:10px}
+@media (max-width:520px){.et{grid-template-columns:1fr;gap:8px}}
+/* erros */
+.erros h3{font-family:Advercase,Georgia,serif;font-size:1.45rem;margin:0 0 8px}
+.er{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:4px 18px;padding:13px 0;border-top:1px solid var(--linha)} .er span{font-size:.95rem;color:#3D393A}
+@media (max-width:520px){.er{grid-template-columns:1fr}}
+/* biblioteca */
+.lib{display:grid;gap:10px}
+.gr{background:var(--papel);color:var(--graf);border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.gr summary{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;list-style:none} .gr summary::-webkit-details-marker{display:none}
+.gr-tile{width:42px;height:42px} .gr summary b{font-family:Advercase,Georgia,serif;font-size:1.25rem;font-weight:700} .gr summary small{margin-left:auto;color:var(--suave);font-size:.82rem}
+.gr summary::after{content:"+";width:30px;height:30px;background:var(--mag);border-radius:4px;color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.gr[open] summary::after{content:"–"} .gr-in{padding:0 14px 16px}
+/* glossário */
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gl{display:flex;gap:14px;align-items:center;background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:14px 16px;box-shadow:0 1px 2px rgba(41,41,41,.06),0 8px 22px rgba(41,41,41,.06)}
+.gl-tile{width:50px;height:50px}
+.gl-tile.multi{gap:2px;flex-wrap:wrap;align-content:center;padding:4px}
+.gl b{display:block;font-size:1rem;line-height:1.25} .gl p{margin:3px 0 0;font-size:.87rem;line-height:1.45;color:var(--suave)}
+@media (max-width:600px){.glos{grid-template-columns:1fr}}
+footer{text-align:center;font-size:.84rem;color:#CFC6C0} footer p{margin:0}
+.ass{display:block;font-family:"Homemade Apple",cursive;font-size:2rem;line-height:1.5;color:#fff;margin-bottom:6px}
+/* kit e qual usar */
+.kit{margin-top:12px;background:var(--papel);color:var(--graf);border-radius:6px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 14px 30px rgba(0,0,0,.28)}
+.kit-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kit-g div{display:flex;flex-direction:column;gap:6px}
+.kit-g b{font-family:Advercase,Georgia,serif;font-size:1.1rem;margin-bottom:4px}
+.kit-g a{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--linha);border-radius:4px;text-decoration:none;color:var(--graf);font-size:.94rem;font-weight:500}
+.kit-g a:hover{border-color:var(--mag);color:var(--mag)}
+@media (max-width:600px){.kit-g{grid-template-columns:1fr}}
+.qual{background:var(--papel);color:var(--graf);border-radius:6px;padding:24px 22px;margin-bottom:16px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.qual h3{font-family:Advercase,Georgia,serif;font-size:1.45rem;margin:0}
+.qual-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.qual-g>div{border:1px solid var(--linha);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.qual-g>div.dest{border-color:var(--mag);box-shadow:inset 0 0 0 1px var(--mag)}
+.q-tile{width:44px;height:44px;margin-bottom:8px}
+.qual-g b{font-family:Advercase,Georgia,serif;font-size:1.25rem} .qual-g em{font-style:normal;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mag)}
+.qual-g p{margin:6px 0 0;font-size:.92rem} .qual-g small{margin-top:auto;padding-top:8px;color:var(--suave);font-size:.82rem}
+@media (max-width:700px){.qual-g{grid-template-columns:1fr}}
+.seg{display:inline-block;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#ECE8E1;border-radius:6px;padding:3px 8px;margin-left:8px;color:#2b2a27}.seg.off{background:none;color:#8a857a}
+.cw-bt.preto{background:#1f1e1b;color:#fff}
+.menu-ad{align-self:flex-end;background:#fff;border:1px solid #DAD6CC;border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.12);outline:3px solid #8B083F;outline-offset:2px}
+.okv{color:#2E7D32;font-weight:700} .pers{font-size:11px;background:#ECE8E1;border-radius:5px;padding:2px 7px;color:#6b675e}
+.modal-ad{padding:20px 24px;display:flex;flex-direction:column;gap:8px;background:#FAF9F5}
+.modal-ad small{color:#8a857a;font-size:12px}
+.campos{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:10px}
+.campos span{display:flex;flex-direction:column;background:#F4F4F6;border:1px solid var(--linha);border-radius:4px;padding:8px 12px;font-family:Consolas,monospace;font-size:.92rem;word-break:break-all}
+.campos small{font-family:Poppins,sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:600}
+@media (max-width:520px){.campos{grid-template-columns:1fr}}
+.kit-n{font-size:.82rem;color:var(--suave);margin-top:4px}
+.rot-r{font-size:13px;margin-top:6px}
+.rad{border:1px solid #DAD6CC;border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;position:relative;padding-left:28px}
+.rad::before{content:"";position:absolute;left:9px;top:50%;width:11px;height:11px;margin-top:-6px;border:1.5px solid #8a857a;border-radius:50%}
+.rad.on::before{border:4px solid #1f1e1b}
+.rad em{font-style:normal;font-size:11px;background:#E3F2E5;color:#2E7D32;border-radius:5px;padding:1px 6px;margin-left:6px}
+.vinc{padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#FAF9F5;text-align:center}
+.vinc small{color:#8a857a;font-size:12px} .vinc p{margin:0;font-size:15px}
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px;background:#fff;font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#222}
+.ap-col{grid-template-columns:1fr;gap:8px}
+.ap-logo{font-size:18px} .ap-t{font-size:20px;font-weight:700;margin:10px 0 4px} .ap small{color:#666;font-size:12px}
+.ap-card{border:1px solid #e3e3e3;border-radius:8px;overflow:hidden} .ap-h{padding:10px 12px;border-bottom:1px solid #eee;font-weight:600}
+.ap-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #eee;border-radius:6px}
+.ap-card .ap-row{border:0;border-bottom:1px solid #eee;border-radius:0;justify-content:flex-start}
+.ap-av{width:26px;height:26px;border-radius:50%;background:#8B083F;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.ap-row div{display:flex;flex-direction:column}
+.ap-tabs{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#666;border-bottom:1px solid #eee;padding-bottom:6px} .ap-tabs .on{color:#111;font-weight:700}
+.tk-mask{font-family:Consolas,monospace;color:#3b5bdb;letter-spacing:1px} .ap-ic{color:#666} .ap-rev{color:#c92a2a;border:1px solid #f1b0b0;border-radius:6px;padding:4px 8px;font-size:12px}
+.trad{display:inline-block;font-family:Poppins,sans-serif;font-size:11px;font-weight:600;background:#8B083F;color:#fff;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.cp-login{padding:26px 60px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.dic{margin-top:14px;border:1px dashed #D6D6DB;border-radius:4px;padding:12px 14px}
+.dic b{font-family:Advercase,Georgia,serif;font-size:1.05rem}
+.dic-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin-top:8px}
+.dic-g span{font-size:.86rem} .dic-g i{font-style:normal;font-weight:700;color:var(--mag);margin-right:6px}
+@media (max-width:600px){.dic-g{grid-template-columns:1fr 1fr}}
+.hd{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+/* telas novas */
+.np{padding:0 0 16px;font-size:15px}
+.np-menu{display:flex;gap:16px;padding:7px 14px;font-size:13px;color:#555;border-bottom:1px solid #E5E0D8}
+.np-txt{margin:0;padding:14px 18px;font:15px/1.6 Consolas,monospace;color:#222;background:#fff;border-bottom:1px solid #E5E0D8}
+.np-salvar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0;align-items:end}
+.np-salvar div{display:flex;flex-direction:column;gap:4px} .np-salvar small{color:#8a857a;font-size:12px} .np-salvar .cw-bt{justify-self:start;margin:0}
+.cw-in.inst{font-size:14px;line-height:1.5;color:#3a3833}
+.arqs{display:flex;flex-wrap:wrap;gap:8px} .arqs span{background:#fff;border:1px solid #DAD6CC;border-radius:7px;padding:6px 10px;font-size:14px;font-weight:600}
+.fls{display:flex;flex-direction:column;gap:8px} .fls span{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E3DFD5;border-radius:8px;padding:8px 12px;font-size:15px}
+.tl-zap.eu .tz-topo{background:#F0F2F5;color:#111}
+.tz-av{width:34px;height:34px;border-radius:50%;background:#8B083F;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tz-topo small{display:block;margin:0;font-weight:400;opacity:.7;font-size:12px}
+.tl-zap.eu .tz-fundo{background:#EFEAE2;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tz-b{background:#D9FDD3;border-radius:10px;border-top-right-radius:3px;padding:9px 12px 6px;font-size:15px;line-height:1.45;color:#111;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.tz-b .sec{color:#8B083F} .tz-b .tz-hora{display:block;text-align:right;font-size:11px;color:#667781;margin-top:3px}
+
+.abas{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:rgba(30,28,29,.94);backdrop-filter:blur(8px);transform:translateY(-110%);transition:transform .25s;scrollbar-width:none}
+.abas.on{transform:none} .abas::-webkit-scrollbar{display:none}
+.abas a{flex:0 0 auto;color:#E6D3B8;text-decoration:none;font:600 14px/1 Poppins,sans-serif;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.abas a.at{background:#8B083F;color:#fff}
+section[id]{scroll-margin-top:64px}
+.curta{padding:48px 0 52px}
+.comece{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+.comece ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px;font-size:1.02rem}
+.comece a{color:#8B083F;font-weight:600}
+.custos{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:8px;background:#1E1C1D;color:#fff}
+.custos b{color:#E6D3B8;font-family:Advercase,Georgia,serif;font-size:1.2rem} .custos span{font-size:.95rem}
+@media (max-width:760px){.comece{grid-template-columns:1fr}}
+
+/* ---- telas recriadas ---- */
+.tl { zoom: 1.12; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 40px rgba(41,41,41,.14); border: 1px solid #d9d2cc; font-family: "Segoe UI", Arial, sans-serif }
+.tl-barra { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #ECE8E3 }
+.tl-barra i { width: 11px; height: 11px; border-radius: 50%; background: #CFC6BF }
+.tl-url { margin-left: 12px; flex: 1; background: #FBFAF8; border-radius: 8px; padding: 5px 12px; font-size: 15px; color: #6B6266 }
+.tl-nota { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 10px 2px 0; text-align: right }
+.alvo { outline: 3px solid #8B083F !important; outline-offset: 3px; position: relative }
+.alvo2 { box-shadow: 0 0 0 3px #8B083F !important }
+.risco { position: relative; opacity: .6 }
+.risco::after { content: "não é este"; position: absolute; right: 10px; top: -12px; background: var(--mag); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 3px }
+/* uazapiGO */
+.escura .tl-corpo { background: #0B1A33; color: #E6ECF5 }
+.uz { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 11px }
+.uz-top { display: flex; justify-content: space-between; align-items: center; font-size: 22px }
+.uz-on { font-size: 14px; color: #3DDC84; background: rgba(61,220,132,.12); padding: 4px 10px; border-radius: 999px }
+.uz-campo { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 10px; background: #12264A; border: 1px solid #1F3A66; border-radius: 10px; padding: 9px 12px; font-size: 15px }
+.uz-campo small { color: #8FA3C2 } .uz-campo span { font-family: Consolas, monospace; color: #fff } .uz-campo em { font-style: normal; color: #8FA3C2 }
+.uz-bts { display: flex; flex-wrap: wrap; gap: 7px }
+.ub { font-size: 13px; padding: 6px 10px; border-radius: 8px; background: #17305A; border: 1px solid #24467D; color: #CFE0FA }
+.ub.azul { background: #2563EB; border-color: #2563EB; color: #fff; font-weight: 700; margin-left: auto }
+.uz-h { font-size: 19px; font-weight: 700; margin: 4px 0 0 }
+.uz-inst { display: flex; justify-content: space-between; align-items: center; background: #12264A; border: 1px solid #1F3A66; border-radius: 12px; padding: 12px 14px; font-size: 16px }
+.uz-inst > div:first-child { display: flex; flex-direction: column; gap: 4px }
+.uz-inst small { color: #8FA3C2; font-size: 13px } .uz-inst small.liga { color: #3DDC84 }
+.uz-inst .tk { font-family: Consolas, monospace; font-size: 15px; color: #fff; background: #0B1A33; padding: 5px 9px; border-radius: 7px }
+.qr { width: 104px; height: 104px; border-radius: 6px; border: 8px solid #fff; background-color: #fff;
+  background-image: linear-gradient(90deg, transparent 50%, #fff 50%), linear-gradient(transparent 50%, #fff 50%), linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%);
+  background-size: 22px 100%, 100% 18px, 12px 12px }
+.uz-dica { font-size: 15px; color: #8FA3C2; margin: 0 } .uz-dica b { color: #fff }
+.uzs { padding: 34px 30px 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center }
+.uzs-logo { font-size: 40px; color: #fff } .uzs-t { margin: 0; color: #8FA3C2; font-size: 18px }
+.uzs-plano { margin-top: 20px; background: #12264A; border: 1px solid #1F3A66; border-radius: 16px; padding: 22px 46px; display: flex; flex-direction: column; gap: 6px; align-items: center }
+.uzs-plano small { color: #8FA3C2; font-size: 15px } .uzs-plano b { font-size: 38px; color: #fff } .uzs-plano span { font-size: 14px; color: #8FA3C2 }
+.uzs-plano .ub { margin: 10px 0 0; font-size: 18px; padding: 9px 30px; color: #fff }
+/* Claude / Cowork */
+.clara .tl-corpo { background: #FAF9F5; color: #2b2a27 }
+.cw { display: grid; grid-template-columns: 170px 1fr; min-height: 380px }
+.cw-lat { background: #F0EEE6; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #6b675e }
+.cw-lat b { color: #2b2a27; font-size: 17px; margin-bottom: 8px } .cw-lat .on { background: #E3DFD3; color: #2b2a27; border-radius: 8px; padding: 6px 10px; margin: 0 -10px }
+.cw-main { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px }
+.cw-t { font-family: Georgia, serif; font-size: 24px; margin: 0 0 4px } .cw-main small { color: #8a857a; font-size: 13px }
+.cw-in { background: #fff; border: 1px solid #DAD6CC; border-radius: 9px; padding: 10px 12px; font-size: 16px }
+.cw-bt { align-self: flex-start; background: #C96442; color: #fff; font-weight: 600; border-radius: 9px; padding: 8px 16px; font-size: 15px; margin-top: 6px }
+.cw-bt.fraco { background: #fff; color: #2b2a27; border: 1px solid #DAD6CC; margin: 0 }
+.cw-linha { display: flex; justify-content: space-between; align-items: center } .cw-linha .cw-bt { margin: 0 }
+.cw-card { background: #fff; border: 1px solid #E3DFD5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; position: relative }
+.cw-card.fraco { opacity: .6 } .cw-card b { font-size: 16px }
+.cw-pill { position: absolute; right: 12px; top: 14px; font-size: 12px; color: #2E7D32; background: #E3F2E5; padding: 3px 9px; border-radius: 999px }
+.cw-con { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #E3DFD5; border-radius: 12px; padding: 9px 12px }
+.cw-con b { flex: 1; font-size: 16px } .cw-con .cw-bt { margin: 0 } .cw-con .ci { width: 30px; height: 30px; display: grid; place-items: center; font-size: 24px }
+/* chat, celular, WhatsApp e pasta (novas, 08/10) */
+.ch { display: flex; flex-direction: column; gap: 10px; margin-top: 4px }
+.ch-b { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 1.45 }
+.ch-b > div { background: #fff; border: 1px solid #E3DFD5; border-radius: 12px; padding: 9px 12px; max-width: 88% }
+.ch-b.eu { justify-content: flex-end } .ch-b.eu > div { background: #EFE9DD; border-color: transparent }
+.ch-av { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid #E3DFD5; display: grid; place-items: center }
+.mask { background: #2b2a27; color: #2b2a27; border-radius: 4px; padding: 0 4px }
+.cw-arq { align-self: flex-start; background: #fff; border: 1px solid #DAD6CC; border-radius: 9px; padding: 8px 12px; font-size: 15px; font-weight: 600 }
+.px { padding: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; min-height: 220px; align-content: start }
+.px-a { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; padding: 14px 6px; border-radius: 12px; background: #fff; border: 1px solid #E3DFD5 }
+.px-a span { width: 44px; height: 54px; border-radius: 6px; background: var(--mag); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: end center; padding-bottom: 8px }
+.tl-zap { width: 420px; max-width: 100%; border-radius: 30px; overflow: hidden; border: 9px solid #232021; box-shadow: 0 18px 40px rgba(41,41,41,.14); font-family: "Segoe UI", Arial, sans-serif }
+.tz-topo { background: #075E54; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 16px; font-weight: 600 }
+.tz-topo small { margin-left: auto; font-weight: 400; opacity: .8; font-size: 12px }
+.tz-fundo { background: #ECE5DD; padding: 16px 14px 22px; min-height: 150px }
+.tz-msg { background: #fff; border-radius: 12px; border-top-left-radius: 3px; padding: 11px 13px 8px; font-size: 16px; line-height: 1.45; color: #1f1f1f; box-shadow: 0 1px 1px rgba(0,0,0,.08) }
+.tz-msg b { color: var(--mag) } .tz-hora { display: block; text-align: right; font-size: 12px; color: #8a8a8a; margin-top: 4px }
+.tl-cel { width: 330px; max-width: 100%; border-radius: 34px; overflow: hidden; border: 9px solid #232021; box-shadow: 0 18px 40px rgba(41,41,41,.14); background: #fff; font-family: "Segoe UI", Arial, sans-serif }
+.cel-topo { background: #fff; border-bottom: 1px solid #eee; padding: 14px 16px; font-size: 17px; font-weight: 600; color: #111 }
+.cel-corpo { padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #333; font-size: 15px }
+.cel-corpo p { margin: 0 } .cel-ilu { font-size: 46px } .cel-corpo small { color: #777; font-size: 13px }
+.cel-bt { background: #25D366; color: #fff; font-weight: 700; border-radius: 999px; padding: 10px 22px; font-size: 15px }
+
+.escala .tl{zoom:1} .escala .cw{grid-template-columns:118px 1fr;min-height:0} .escala .cw-lat{padding:14px 10px;font-size:13px} .escala .cw-main{padding:16px} .escala .uz-campo{grid-template-columns:86px 1fr auto;font-size:14px} .escala .px{grid-template-columns:repeat(3,1fr)}
+@media (min-width:700px){.escala{width:600px} .escala .cw{grid-template-columns:160px 1fr}}
+
+.escala .tl{zoom:1} .escala .cw{grid-template-columns:118px 1fr;min-height:0} .escala .cw-lat{padding:14px 10px;font-size:13px} .escala .cw-main{padding:16px} .escala .uz-campo{grid-template-columns:86px 1fr auto;font-size:14px} .escala .px{grid-template-columns:repeat(3,1fr)}
+@media (min-width:700px){.escala{width:600px} .escala .cw{grid-template-columns:160px 1fr}}
+
+/* === biblioteca das alunas: capa sem foto, feita para elas === */
+.hero{position:relative;overflow:hidden;min-height:0;display:block;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#1E1C1D 0%,#2A1A22 58%,#3A1424 100%);
+  color:#F4F0EA;border-bottom:4px solid var(--mag)}
+.hero-foto{display:none}
+.hero-in{width:100%;padding-top:54px;padding-bottom:46px}
+.hero-in>*{max-width:none}
+.hero .eb{color:#E9A9C2}
+.hero h1{color:#fff}
+.hero h1 mark{background:var(--mag);color:#fff}
+.hero .lead{color:#D9C9CF;max-width:40em}
+.hero-selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-selos span{font:600 12.5px Poppins,sans-serif;border:1px solid rgba(244,240,234,.28);color:#E6D3B8;border-radius:999px;padding:7px 14px}
+.hero-selos span.viva{background:var(--mag);border-color:var(--mag);color:#fff}
+@media (max-width:700px){.hero{display:block}.hero-in{padding-top:40px;padding-bottom:36px}}
+
+/* navegação por área, logo abaixo da capa */
+.areas-topo{background:#171516;padding:26px 0 30px}
+.areas-topo .areas-eb{font:600 12px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E9A9C2;margin:0 0 4px}
+.areas-topo h2{font-family:Advercase,Georgia,serif;font-weight:400;color:#fff;font-size:clamp(26px,4.4vw,38px);margin:0 0 18px;line-height:1.05}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.indice a{min-height:0;padding:15px 15px 17px}
+.indice b{font-size:1.18rem}
+@media (max-width:760px){.indice{grid-template-columns:1fr 1fr}.indice a:last-child{grid-column:auto}}
+@media (max-width:420px){.indice{grid-template-columns:1fr}}
+/* a barra de áreas fica visível desde o começo */
+.abas{transform:none}
+
+
+/* === no computador, cada parte flui em duas colunas, para não virar um bloco só === */
+@media (min-width:1040px){
+  .faixa .passos-cols{columns:auto}
+  .faixa .passos-cols > *{margin:0 0 20px;display:block;width:100%}
+  /* o que é largo demais ocupa a largura inteira, fora das colunas */
+  .faixa .largo{columns:1;margin-bottom:20px}
+  .wrap{max-width:1180px}
+  .abre{max-width:none}
+  .abre-sub{max-width:52em}
+}
+@media (min-width:1040px) and (max-width:1300px){.faixa .passos-cols{column-gap:16px}}
+/* texto não fica com linha longa demais no computador */
+.p-txt{max-width:62em}
+.abre-tx{max-width:62em}
+
+
+/* === no computador, a tela fica ao lado do texto que a explica === */
+@media (min-width:1040px){
+  .faixa .passos-cols > .amplo{overflow:hidden}
+  .amplo .dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 28px;align-items:start;margin:0 0 22px}
+  .amplo .dupla > .palco{grid-column:2;grid-row:1 / span 60;margin:0;align-self:start}
+  .amplo .dupla > :not(.palco){grid-column:1}
+  .amplo .dupla > :not(.palco):first-child{margin-top:0}
+}
+
+/* === tabela de comandos: codigo, o que faz, precisa ligar, para que serve === */
+.tab{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:.93rem}
+.tab th{text-align:left;font:600 .64rem/1.3 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);padding:0 14px 9px 0;border-bottom:1px solid var(--linha)}
+.tab td{padding:13px 14px 13px 0;border-bottom:1px solid var(--linha);vertical-align:top;line-height:1.5}
+.tab tr:last-child td{border-bottom:0}
+.tab code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;background:#F1EFEA;border:1px solid var(--linha);border-radius:4px;padding:3px 8px;display:inline-block;white-space:nowrap}
+.escura .tab code{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#F4F0EA}
+.lig{display:inline-block;font:600 .74rem/1.4 Poppins,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lig.nao{background:#E8F1EB;color:#226344}
+.lig.sim{background:#FCEADF;color:#8B083F}
+.escura .lig.nao{background:rgba(120,200,160,.16);color:#A9E0C4}
+.escura .lig.sim{background:rgba(226,48,122,.2);color:#F3A9C8}
+.tab-t{font-family:Advercase,Georgia,serif;font-size:1.12rem;margin:26px 0 0}
+.tab-s{font-size:.9rem;color:var(--suave);margin:3px 0 0}
+@media (max-width:860px){
+  .tab,.tab tbody,.tab tr,.tab td{display:block;width:100%}
+  .tab thead{display:none}
+  .tab tr{border-bottom:1px solid var(--linha);padding:14px 0}
+  .tab tr:last-child{border-bottom:0}
+  .tab td{border:0;padding:4px 0}
+  .tab td::before{content:attr(data-r);display:block;font:600 .6rem/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
+  .tab td:first-child::before{display:none}
+}
+
+/* === listas de titulo + explicacao: cada uma na sua linha, nao coladas === */
+.erros > div{display:grid;gap:5px;padding:13px 0;border-bottom:1px dashed var(--linha)}
+.erros > div:first-of-type{padding-top:2px}
+.erros > div:last-child{border-bottom:0;padding-bottom:2px}
+.erros > div > b{font-size:1rem;line-height:1.3}
+.erros > div > span{display:block;color:var(--suave);line-height:1.55;font-size:.95rem}
+.escura .erros > div > span{color:#6B6266}
+
+.cpx{font:600 .72rem/1 Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--mag);color:#fff;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;margin-left:6px;vertical-align:middle}
+.cpx:hover{background:#A50B4C}
+.cpx.ok{background:#226344}
+.tab td a{color:var(--mag);text-decoration:none}
+.tab td a:hover{text-decoration:underline}
+
+/* === o caminho das 12 partes === */
+.caminho{display:grid;gap:0}
+.cam-eb{font:600 .68rem/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mag);margin:0 0 6px}
+.cam-tx{margin:0 0 14px;font-size:1rem;max-width:56em}
+.cam{display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;padding:14px 10px 14px 0;border-top:1px solid var(--linha);text-decoration:none;color:inherit;transition:background .15s}
+.cam:last-child{border-bottom:1px solid var(--linha)}
+.cam:hover{background:rgba(139,8,63,.05)}
+.cam-n{width:38px;height:38px;border-radius:4px;background:var(--mag);color:#fff;display:grid;place-items:center;font-family:Advercase,Georgia,serif;font-size:1.05rem;padding-top:2px}
+.cam-c{min-width:0;display:block}
+.cam-c b{display:block;font-size:1.04rem;line-height:1.25}
+.cam-c small{display:block;color:var(--suave);font-size:.9rem;line-height:1.45;margin-top:3px}
+.cam-q{font:600 .68rem/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);white-space:nowrap;border:1px solid var(--linha);border-radius:999px;padding:7px 11px}
+@media (max-width:720px){.cam{grid-template-columns:38px 1fr;gap:12px}.cam-q{grid-column:2;justify-self:start;margin-top:4px}}
+
+/* o caminho ocupa a largura toda; o resumo vira faixa embaixo */
+.comece{display:block}
+.comece .custos{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.comece .custos b{grid-column:1/-1}
+
+/* uma tela so: o texto contorna a tela, sem deixar buraco na esquerda */
+@media (min-width:1040px){
+  .solo .dupla{display:block}
+  .solo .dupla > .palco{float:right;width:44%;margin:0 0 16px 28px}
+  .solo .dupla > :not(.palco){overflow:hidden}
+  .solo .dupla::after{content:"";display:block;clear:both}
+}
+
+/* barra das aulas: o mesmo endereço, navegando de aula em aula */
+.aulasbar{background:#160E11;display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;padding:11px 16px;position:relative;z-index:60}
+.aulasbar span{color:#A9989E;font:600 11px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-right:5px}
+.aulasbar a{color:#E6D3B8;text-decoration:none;font:600 14px/1 Poppins,sans-serif;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.aulasbar a:hover{background:#2A1F23}
+.aulasbar a.at{background:#8B083F;color:#fff}
+@media (max-width:560px){.aulasbar span{width:100%;text-align:center;margin:0 0 2px}}
+
+/* as gravacoes, no topo: o lugar unico de assistir as aulas */
+.gravs{background:#160E11;padding:0 16px 22px;position:relative;z-index:59}
+.gravs-in{max-width:1060px;margin:0 auto}
+.gravs h2{color:#F4F2EE;font:700 17px/1.3 Poppins,sans-serif;margin:0 0 3px}
+.gravs .gravs-sub{color:#A9989E;font:400 13px/1.5 Poppins,sans-serif;margin:0 0 13px}
+.gravs-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:10px}
+.grav{display:flex;align-items:center;gap:12px;background:#241A1E;border:1px solid #3A2C31;border-radius:12px;padding:13px 15px;text-decoration:none;transition:border-color .15s,background .15s}
+.grav:hover{background:#2E2227;border-color:#8B083F}
+.grav .play{flex:none;width:34px;height:34px;border-radius:50%;background:#8B083F;display:flex;align-items:center;justify-content:center}
+.grav .play::after{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.grav b{display:block;color:#F4F2EE;font:700 14px/1.3 Poppins,sans-serif}
+.grav span{display:block;color:#A9989E;font:400 12px/1.4 Poppins,sans-serif;margin-top:2px}
+.grav em{display:block;color:#E2307A;font:600 11px/1 Poppins,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+
+/* o cartao da aula que ainda nao tem gravacao */
+.grav.esperando{opacity:.62;cursor:default}
+.grav.esperando:hover{background:#241A1E;border-color:#3A2C31}
+.grav.esperando .play{background:#3A2C31}
+.grav.esperando .play::after{border-left-color:#A9989E}
+
+/* ===== imersão 21/11 ===== */
+.hero .eb{color:#E9A9C2}
+.indice{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.indice{grid-template-columns:1fr 1fr}.indice a:last-child{grid-column:auto}}
+@media (max-width:420px){.indice{grid-template-columns:1fr}}
+.indice a{min-height:150px}
+.rs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 22px}
+@media (max-width:700px){.rs-grid{grid-template-columns:1fr}}
+.rs{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:#fff;color:var(--graf);border:1px solid var(--linha);border-radius:6px;padding:16px 16px 16px;box-shadow:0 1px 2px rgba(41,41,41,.08),0 10px 28px rgba(41,41,41,.08)}
+.rs .tile{width:52px;height:52px}
+.rs b{display:block;font-family:Advercase,Georgia,serif;font-size:1.22rem;line-height:1.1;margin:2px 0 6px}
+.rs p{margin:0;font-size:.95rem;line-height:1.5;color:#3D393A}
+.rs.larg{grid-column:1/-1}
+.tela{margin:0 0 16px;background:#fff;border:1px solid var(--linha);border-radius:6px;padding:10px;box-shadow:0 1px 2px rgba(41,41,41,.08),0 10px 28px rgba(41,41,41,.08);color:var(--graf)}
+.tela img{display:block;width:100%;height:auto;border-radius:3px}
+.tela figcaption{font-size:.9rem;line-height:1.45;margin:10px 4px 4px;color:#3D393A}
+.telas2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+@media (max-width:700px){.telas2{grid-template-columns:1fr}}
+.telas2 .tela{margin:0}
+.bonus{display:inline-block;background:var(--mag);color:#fff;font:700 .72rem Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px 4px;border-radius:3px;transform:rotate(-3deg);box-shadow:0 2px 3px rgba(0,0,0,.16),0 8px 14px rgba(139,8,63,.28);border:1.5px solid #fff;vertical-align:middle}
+.dl .bonus{position:absolute;top:-10px;right:10px}
+.dl{position:relative}
+.gancho{display:flex;gap:14px;align-items:center;margin:6px 0 0;padding:14px 16px;background:#fff;color:var(--graf);border-left:4px solid var(--mag);border-radius:0 6px 6px 0;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.gancho .et-gancho{flex:none;background:var(--mag);color:#fff;font:700 .68rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px 4px;border-radius:3px;transform:rotate(-2deg)}
+.gancho p{margin:0;font-size:.97rem;line-height:1.5}
+.gancho a{color:var(--mag);font-weight:600;white-space:nowrap}
+@media (max-width:560px){.gancho{flex-direction:column;align-items:flex-start;gap:8px}}
+.sub-t{font-family:Advercase,Georgia,serif;font-weight:700;font-size:1.5rem;line-height:1.1;margin:26px 0 12px}
+.passo .lista-n{margin:12px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:9px}
+.passo .lista-n li{counter-increment:n;position:relative;padding-left:34px;font-size:.97rem;line-height:1.5}
+.passo .lista-n li::before{content:counter(n);position:absolute;left:0;top:1px;width:24px;height:24px;border:1.5px solid var(--mag);color:var(--mag);border-radius:3px;display:grid;place-items:center;font:700 .76rem Poppins,sans-serif}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+@media (max-width:620px){.diff{grid-template-columns:1fr}}
+.diff div{background:#F4F4F6;border-radius:4px;padding:14px 16px}
+.diff b{display:block;font-family:Advercase,Georgia,serif;font-size:1.15rem;margin-bottom:4px}
+.diff p{margin:0;font-size:.94rem;line-height:1.5}
+.diff .mag{background:var(--mag);color:#fff}
+.diff .mag b{color:#fff}
+/* plano de 4 semanas */
+#plano .abre h2{font-size:clamp(2.4rem,9vw,4rem)}
+.sem{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+@media (max-width:700px){.sem{grid-template-columns:1fr}}
+.sem div{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:18px 18px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.sem span{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--mag);color:#fff;border-radius:4px;font-family:Advercase,Georgia,serif;font-size:1.15rem;padding-top:2px;margin-bottom:8px}
+.sem b{display:block;font-family:Advercase,Georgia,serif;font-size:1.35rem;line-height:1.1;margin-bottom:6px;color:#fff}
+.sem p{margin:0;font-size:.95rem;line-height:1.5;color:#EADFE3}
+.leva{display:grid;gap:10px;margin:0 0 22px}
+.leva div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:6px;padding:12px 14px;font-size:.98rem}
+.leva img{width:30px;height:30px;flex:none}
+.obj{background:#fff;color:var(--graf);border-left:5px solid var(--mag);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 24px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.obj b{display:block;font-family:Advercase,Georgia,serif;font-size:1.3rem;margin-bottom:6px}
+.obj p{margin:0 0 6px;font-size:1rem}
+.obj p:last-child{margin:0}
+.zap-bt{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--mag);color:#fff;text-decoration:none;font:700 1.08rem Poppins,sans-serif;border-radius:6px;padding:18px 22px;min-height:60px;box-shadow:0 2px 3px rgba(0,0,0,.2),0 16px 34px rgba(139,8,63,.45);transition:transform .2s,background .2s;text-align:center}
+.zap-bt:hover{background:#A10A4A;transform:translateY(-2px)}
+.zap-bt img{width:26px;height:26px;flex:none;filter:brightness(0) invert(1)}
+.zap-nota{text-align:center;font-size:.88rem;color:#CFC6C0;margin:12px 0 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(30,28,29,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.14);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;gap:14px;align-items:center;justify-content:center;transform:translateY(110%);transition:transform .25s}
+.barra.on{transform:none}
+.barra span{color:#F4F0EA;font-size:.95rem;font-weight:600;line-height:1.25}
+.barra a{flex:none;background:var(--mag);color:#fff;text-decoration:none;font:700 .92rem Poppins,sans-serif;border-radius:5px;padding:11px 18px;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:560px){.barra span{font-size:.84rem}.barra a{padding:11px 14px;font-size:.86rem}}
+body{padding-bottom:0}
+.aviso-conf{font-size:.9rem;color:var(--suave);margin:10px 0 0}
+</style>
+</head>
+<body>
+<nav class="abas" aria-label="Partes da página"><a href="#claude">1 &middot; Claude</a><a href="#design">2 &middot; Design system</a><a href="#video">3 &middot; Vídeo</a><a href="#metricool">4 &middot; Metricool</a><a href="#materiais">5 &middot; Materiais</a><a href="#plano">6 &middot; Plano de 4 semanas</a></nav>
+<header class="hero">
+<div class="wrap hero-in"><p class="eb">Imersão Claude · 21/11</p><h1>A sua <mark>biblioteca</mark></h1>
+<p class="lead">Tudo o que vimos na aula, em linguagem simples, com a tela de onde clicar, os pedidos prontos para copiar e os materiais para baixar.</p>
+<div class="hero-selos"><span class="viva">Imersão de 21/11</span><span>6 partes</span><span>Telas de cada passo</span><span>Pedidos para copiar</span><span>2 bônus</span></div></div></header>
+<div class="areas-topo"><div class="wrap"><p class="areas-eb">Navegue por parte</p><h2>Siga a ordem da aula</h2><nav class="indice">
+<a href="#claude"><span class="i-tile"><img src="../materiais/img/si-claude.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">01</span><b>O Claude por dentro</b><small>projetos, contexto, cérebro</small></a>
+<a href="#design"><span class="i-tile"><img src="../materiais/img/fl-toolbox.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">02</span><b>Design system</b><small>e os seus templates</small></a>
+<a href="#video"><span class="i-tile"><img src="../materiais/img/fl-code.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">03</span><b>Vídeo no Claude Code</b><small>plugin video-edit</small></a>
+<a href="#metricool"><span class="i-tile"><img src="../materiais/img/fl-globe.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">04</span><b>Redes com o Metricool</b><small>analisar e agendar</small></a>
+<a href="#materiais"><span class="i-tile"><img src="../materiais/img/fl-document_text.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">05</span><b>Materiais</b><small>para baixar</small></a>
+<a href="#plano"><span class="i-tile"><img src="../materiais/img/fl-calendar.svg" width="32" height="32" alt="" loading="lazy"></span><span class="i-n">06</span><b>O próximo passo</b><small>plano de 4 semanas</small></a>
+</nav></div></div>
+<section class="faixa clara" id="claude"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">01</span>Parte 1</p><h2>O Claude por dentro</h2><p class="abre-sub">Antes de montar qualquer coisa, saiba o nome de cada pedaço e onde ele mora. É isto que faz o resto da aula ficar fácil.</p><div class="chips"><span>o que é cada coisa</span><span>onde fica</span><span>o cérebro da marca</span></div></div></div><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-chat.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Claude chat</b><p>É a conversa. Você escreve, ele responde e cria. Serve para pensar, escrever e testar ideias rápido.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-code.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Claude Code</b><p>É o mesmo Claude, mas com as mãos: lê e escreve arquivos de verdade no seu computador. É aqui que mora o vídeo e tudo o que precisa sair igual toda vez.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-book.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Projetos</b><p>Projeto é uma pasta de conversa. O que você conta lá dentro ele lembra nas próximas vezes. Fica no menu da esquerda, em Projetos.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-document.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Artefatos</b><p>São as coisas que o Claude cria para você ver e usar: uma página, uma tela, um carrossel, uma planilha. Ficam no menu da esquerda, em Artefatos.</p></div></div><div class="rs larg"><span class="tile "><img src="../materiais/img/fl-toolbox.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Conectores, plugins e skills</b><p>Agora ficam num lugar só: Personalização, no menu da esquerda. Conector liga o Claude num app seu. Skill é uma receita. Plugin é uma caixa de receitas.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-database.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Contexto do projeto</b><p>São os arquivos que você coloca dentro do projeto. O Claude lê tudo antes de responder. Quanto mais do seu jeito, mais ele responde com a sua cara.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-settings.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Instruções do projeto</b><p>É o campo onde você escreve a regra que vale para toda conversa daquele projeto: o tom de voz, o que nunca fazer, como entregar.</p></div></div></div><div class="diff"><div><b>Contexto</b><p>O que o Claude precisa saber sobre você e o seu negócio.</p></div><div class="mag"><b>Instruções</b><p>Como o Claude precisa se comportar toda vez que você pedir.</p></div></div><h3 class="sub-t">Onde clicar</h3><div class="telas2"><figure class="tela"><img src="img/menu-esquerdo.jpg" alt="Menu da esquerda do Claude com Projetos, Artefatos, Agendados, Design e Personalização" loading="lazy"><figcaption>O menu da esquerda: <b>Projetos</b>, <b>Artefatos</b>, <b>Design</b> e <b>Personalização</b>. É por aqui que você chega em tudo.</figcaption></figure><figure class="tela"><img src="img/menu-mais.jpg" alt="Menu do botão mais na caixa de mensagem" loading="lazy"><figcaption>O botão <b>+</b> da caixa de mensagem: adicionar ao projeto, habilidades, conectores, sistema de design e plugins.</figcaption></figure></div><h3 class="sub-t">Montar o cérebro da sua marca</h3><div class="passo"><div class="p-cab"><span class="p-n">1</span><h3>Crie o projeto e suba a pasta do cérebro</h3></div><p class="p-txt">A pasta do cérebro tem 6 arquivos modelo: quem sou, serviços, público, voz, regras e processos. Eles entram em branco. Quem preenche é o Claude, em uma entrevista.</p><ol class="lista-n"><li>No menu da esquerda, clique em <b>Projetos</b> e depois em <b>Novo projeto</b>. Dê o nome da sua marca.</li><li>Baixe a pasta do cérebro na Parte 5 e descompacte.</li><li>Dentro do projeto, clique no <b>+</b> e em <b>Adicionar ao projeto</b>. Escolha os 6 arquivos de uma vez.</li></ol></div><div class="passo"><div class="p-cab"><span class="p-n">2</span><h3>Deixe ele te entrevistar</h3></div><p class="p-txt">Cole o pedido abaixo. Ele pergunta uma coisa por vez, pede prints das suas conversas com clientes e transcrições de reuniões, cria documentos novos a partir da pasta do cérebro e, no final, preenche sozinho o campo de instruções do projeto.</p><div class="pr"><div class="pr-top"><div><b>Entrevista do cérebro</b><span>cole dentro do projeto</span></div><button class="cp" type="button">Copiar</button></div><pre>Quero que você aprenda a minha marca para trabalhar do meu jeito. Os arquivos da pasta cerebro que estão neste projeto (quem sou, serviços, público, voz, regras e processos) são o modelo do meu cérebro.
+
+Faça assim:
+1. Me entreviste com uma pergunta por vez e espere a minha resposta antes da próxima. Pergunte quem eu sou, o que eu faço, para quem, como eu falo e o que eu nunca faço.
+2. Me peça prints de conversas que eu já tive com clientes e transcrições de reuniões minhas. Leia tudo para aprender o meu jeito de falar e as dúvidas que mais aparecem.
+3. Com base nos arquivos da pasta cerebro, vá criando os documentos novos que fizerem sentido (por exemplo: perguntas dos clientes, objeções, histórias e exemplos reais, produtos). Cada documento novo que você criar, coloque no contexto deste projeto e me avise qual foi. Se você não conseguir colocar sozinho, me entregue o arquivo pronto e me diga onde eu clico para adicionar.
+4. Escreva com as minhas palavras. Onde faltar informação, pergunte. Nunca invente.
+5. No final, com tudo o que você aprendeu, preencha você mesmo o campo de instruções deste projeto, em português simples, e me mostre antes de salvar.
+
+E vale para sempre: toda vez que eu te corrigir, anote a correção como regra no arquivo regras e me avise que anotou.</pre></div></div><div style="height:16px"></div><div class="gancho"><span class="et-gancho">No plano de 4 semanas</span><p>A entrevista é a parte que mais faz diferença, e a que mais trava sozinha. No plano, eu faço com você, no seu negócio, e o seu projeto sai pronto. <a href="#plano">Ver o plano de 4 semanas &rarr;</a></p></div></div></section><section class="faixa escura" id="design"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">02</span>Parte 2</p><h2>Design system e templates</h2><p class="abre-sub">O design system é o manual visual da sua marca escrito para o Claude. Com ele pronto, tudo o que ele desenha já sai com a sua cara.</p><div class="chips"><span>o que é</span><span>como criar</span><span>templates</span><span>referências</span></div></div></div><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-toolbox.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>O que é o design system</b><p>É a lista das suas cores, fontes, logo e do que nunca usar. O Claude lê antes de desenhar qualquer coisa.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-settings.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Onde fica</b><p>No menu da esquerda, em Design. Também aparece em Sistema de design, no botão + da conversa.</p></div></div><div class="rs larg"><span class="tile "><img src="../materiais/img/fl-code.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Salvar em código ou em texto</b><p>Texto é uma regra escrita: ele interpreta e pode variar. Código é o design pronto e funcionando: ele repete igual toda vez.</p></div></div></div><div class="telas2"><figure class="tela"><img src="img/design-novo.jpg" alt="Tela em branco do Claude Design" loading="lazy"><figcaption>Em <b>Design</b>, no menu da esquerda, abre a tela onde você descreve o que quer e ele desenha.</figcaption></figure><figure class="tela"><img src="img/design-system-novo.jpg" alt="Tela de criar um sistema de design" loading="lazy"><figcaption>No <b>Sistema de design</b> você sobe logo, fontes e artes da marca, ou aponta uma pasta, e ele escreve as regras.</figcaption></figure></div><h3 class="sub-t" style="color:#fff">Criar o design system</h3><div class="passo"><div class="p-cab"><span class="p-n">1</span><h3>Logo e paleta de cores</h3></div><p class="p-txt">Se você ainda não tem, ele desenha seis opções de logo e depois monta a paleta a partir da que você escolheu. Se você já tem, pule para o passo 2.</p><div class="telas2" style="margin-top:14px"><figure class="tela"><img src="img/design-logos.jpg" alt="Seis opções de logo prontas" loading="lazy"><figcaption>As seis opções de logo, cada uma em cor e em preto e branco.</figcaption></figure><figure class="tela"><img src="img/design-paleta.jpg" alt="Paleta de cores pronta" loading="lazy"><figcaption>A paleta com o código de cada cor. É o que começa com <b>#</b>.</figcaption></figure></div><div class="pr"><div class="pr-top"><div><b>Criar a minha logo</b><span>troque os colchetes</span></div><button class="cp" type="button">Copiar</button></div><pre>Crie 6 opções de logo para a minha marca.
+
+Nome da marca: [o nome]
+O que eu faço: [em uma frase]
+Para quem: [quem é a sua cliente]
+A marca precisa transmitir: [três palavras]
+
+Faça cada opção em quatro versões: em cor, em preto e branco, com o nome por extenso e só com o símbolo. Me diga em uma linha a ideia por trás de cada opção.</pre></div><div class="pr"><div class="pr-top"><div><b>Criar a minha paleta de cores</b><span>na mesma conversa da logo</span></div><button class="cp" type="button">Copiar</button></div><pre>Agora monte a paleta de cores da minha marca a partir da opção [número da logo que eu escolhi].
+
+Quero uma prancheta nova com 5 cores, o código de cada uma, onde eu uso cada cor (fundo, título, texto, destaque) e um exemplo de post aplicando a paleta.</pre></div></div><div class="passo"><div class="p-cab"><span class="p-n">2</span><h3>Escrever o design system</h3></div><p class="p-txt">Suba a logo, as fontes e algumas artes que são a sua cara. Ele pergunta o que falta e escreve as regras, uma por linha.</p><div class="pr"><div class="pr-top"><div><b>Escrever o meu design system</b><span>depois de subir o material da marca</span></div><button class="cp" type="button">Copiar</button></div><pre>Eu acabei de subir a minha logo, as minhas fontes e algumas artes que eu considero a minha cara.
+
+Olhe esse material e me pergunte, uma coisa por vez: o código das minhas cores e onde eu uso cada uma, qual fonte é de título e qual é de texto, o que eu uso de foto e o que eu nunca quero ver numa arte minha.
+
+Depois escreva o meu design system com uma regra por linha, em português simples, e me mostre antes de guardar. Onde você não tiver certeza, pergunte em vez de inventar. No fim, me dê também uma versão resumida em um parágrafo para eu colar onde pedirem o estilo da minha marca.</pre></div></div><h3 class="sub-t" style="color:#fff">Templates e referências</h3><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-document_text.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Três templates no Claude Design</b><p>Carrossel, link na bio e apresentação das suas aulas. Cada um nasce no Claude Design e fica salvo no seu design system.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-globe.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Onde pegar referências</b><p>No Instagram, no Pinterest e no Behance. Tire print dos posts que você admira e suba na conversa.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-shield.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Como usar os prints</b><p>Peça para ele copiar a estrutura, nunca a imagem nem o texto de ninguém. As cores e as fontes são sempre as suas.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-lock_closed.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Como salvar os templates</b><p>Quando você aprovar, peça para salvar no design system com um nome claro. Depois basta dizer: faz um carrossel sobre tal assunto.</p></div></div></div><div class="passo"><div class="p-cab"><span class="p-n">3</span><h3>Montar a partir das referências</h3></div><p class="p-txt">Suba os prints e cole o pedido. Ele compara, acha o que os posts têm em comum e monta o seu template.</p><div class="pr"><div class="pr-top"><div><b>Modelar uma referência</b><span>anexe os prints antes</span></div><button class="cp" type="button">Copiar</button></div><pre>Estes prints são posts que eu admiro (do Instagram, do Pinterest e do Behance).
+
+Antes de desenhar qualquer coisa, me diga o que eles têm em comum: como o título é organizado, onde ficam texto e imagem, quantos blocos por card e que ritmo eles têm. Depois monte o meu template de carrossel com essa estrutura, mas com as minhas cores, as minhas fontes e a minha logo. Copie a estrutura, nunca a imagem nem o texto de ninguém.</pre></div><div class="pr"><div class="pr-top"><div><b>Criar os três templates</b><span>no Claude Design, com o design system escolhido</span></div><button class="cp" type="button">Copiar</button></div><pre>Usando o meu design system, crie três templates:
+1. O template de carrossel do Instagram, com capa, cards de conteúdo e card final, em 1080 por 1440.
+2. A página do meu link na bio, simples, com o meu nome, uma frase sobre o que eu faço e os botões dos meus principais links.
+3. O modelo de apresentação das minhas aulas, com capa, slide de conteúdo, slide de exercício e slide de fechamento.
+
+Quando eu aprovar cada um, salve no meu design system com um nome claro, para eu pedir depois só dizendo "faz um carrossel sobre tal assunto".</pre></div></div><h3 class="sub-t" style="color:#fff">Carrossel no Claude chat ou no Claude Code?</h3><div class="diff"><div><b>No chat</b><p>É rápido para ver ideias e ajustar na conversa. Bom para criar o primeiro carrossel e testar o visual.</p></div><div class="mag"><b>No Code</b><p>Guarda o template em código e gera todos os cards sempre iguais. Bom para fazer muitos carrosséis sem refazer nada.</p></div></div><div class="passo"><div class="p-cab"><span class="p-n">4</span><h3>Levar o template para o Claude Code</h3></div><p class="p-txt">Faça no chat o primeiro, aprove e depois peça para guardar em código.</p><div class="pr"><div class="pr-top"><div><b>Guardar o template em código</b><span>no Claude Code</span></div><button class="cp" type="button">Copiar</button></div><pre>Guarde o meu template de carrossel em código, numa pasta chamada templates, dentro deste projeto. Quero que ele gere os cards como arquivo de imagem, sempre iguais, mudando só o texto. Depois me mostre o comando que eu digo para pedir um carrossel novo.</pre></div></div><div style="height:6px"></div><div class="gancho"><span class="et-gancho">No plano de 4 semanas</span><p>Aqui o design system e os templates saem com a sua cara de verdade. No plano, na semana 3, eu monto os seus com você e instalo a skill de copy. <a href="#plano">Ver o plano de 4 semanas &rarr;</a></p></div></div></section><section class="faixa clara" id="video"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">03</span>Parte 3</p><h2>Vídeo no Claude Code</h2><p class="abre-sub">O Claude Code edita o seu vídeo. Você grava, ele corta os erros, põe legenda, título, efeito e salva pronto, sempre no mesmo estilo.</p><div class="chips"><span>Remotion</span><span>plugin video-edit</span><span>o seu template de vídeo</span></div></div></div><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-code.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Remotion</b><p>É uma ferramenta que monta vídeo com código. Por isso o resultado sai igual toda vez, com a sua fonte, a sua cor e o seu jeito.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-toolbox.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Plugin video-edit</b><p>É a caixa de receitas de edição que você instala no Claude Code. Corta erros e silêncios, põe legenda, manchete, efeito sonoro e trilha. <span class="bonus">bônus</span></p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-bot.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Como ele trabalha</b><p>Você diz o vídeo e o estilo. Ele transcreve, marca os cortes, mostra um quadro de aprovação e só depois gera o vídeo.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-settings.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Para que serve</b><p>Para você não editar mais à mão. Grava, entrega o arquivo e recebe o vídeo pronto no seu padrão.</p></div></div></div><div class="passo"><div class="p-cab"><span class="p-n">1</span><h3>Instalar no Claude Code</h3></div><p class="p-txt">Baixe o plugin na Parte 5 e descompacte. Abra o Claude Code e cole o pedido abaixo, trocando o que está entre colchetes.</p><div class="pr"><div class="pr-top"><div><b>Instalar o video-edit e fazer um teste</b><span>cole no Claude Code</span></div><button class="cp" type="button">Copiar</button></div><pre>Instale o plugin video-edit que está na pasta dl-video-edit-instalador. Faça um passo de cada vez e me diga o que apareceu:
+
+1. Rode /plugin marketplace add [o caminho da pasta dl-video-edit-instalador]
+2. Rode /plugin install dl-video-edit@dl-video-edit-alunas
+3. Copie a pasta plugins/dl-video-edit para a minha pasta de usuário, com o nome dl-video-edit (o plugin procura por ela).
+4. Entre na pasta remotion e rode npm install.
+5. Me diga se o plugin video-use (o motor de corte) está instalado. Se não estiver, me ajude a instalar.
+
+Quando terminar, me diga em uma frase o que o plugin faz e confirme se o Remotion está funcionando. Depois faça um teste: corte os erros e os silêncios deste vídeo, ponha legenda e me mostre uma prévia curta: [o caminho do meu vídeo].</pre></div></div><h3 class="sub-t">Montar o template do seu vídeo, nesta ordem</h3><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-warning.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>1 · O que sempre corta</b><p>Erros, silêncios, repetições e tomadas abandonadas. É a primeira regra do seu estilo.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-chat.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>2 · A legenda</b><p>A fonte, as cores, como ela entra e como ela sai da tela.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-document_text.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>3 · Títulos e destaques</b><p>Como as palavras de destaque aparecem e como desaparecem.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-globe.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>4 · Ilustrações e cenas</b><p>Se você quer imagens ou cenas de apoio, e em que momento elas entram.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-clock_alarm.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>5 · Efeitos sonoros</b><p>Se você quer sons e em que momento cada um entra.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-database.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>6 · Onde salvar</b><p>A pasta onde o vídeo pronto fica e em que qualidade.</p></div></div></div><div class="telas2"><figure class="tela"><img src="img/video-template.jpg" alt="Exemplo de arquivo de texto com as regras do estilo de vídeo" loading="lazy"><figcaption>O seu template é só um arquivo de texto com as suas regras. Este é um exemplo.</figcaption></figure><figure class="tela"><img src="img/video-manchete-legenda.jpg" alt="Exemplo de manchete e legenda em um vídeo" loading="lazy"><figcaption>A manchete (título de destaque) e a legenda, no estilo da Dani.</figcaption></figure></div><figure class="tela"><img src="img/video-prancha.jpg" alt="Prancha com os quadros-chave antes de gerar o vídeo" loading="lazy"><figcaption>A <b>prancha</b>: os quadros-chave para você aprovar antes de o vídeo ser gerado. Corrigir um quadro é rápido, refazer um vídeo inteiro não.</figcaption></figure><div class="passo"><div class="p-cab"><span class="p-n">2</span><h3>Montar o seu template</h3></div><p class="p-txt">Cole o pedido e responda uma etapa por vez. No fim ele mostra tudo numa página só.</p><div class="pr"><div class="pr-top"><div><b>Montar o template do meu vídeo</b><span>no Claude Code</span></div><button class="cp" type="button">Copiar</button></div><pre>Vamos montar o meu template de vídeo. Me pergunte uma etapa por vez e espere a minha resposta antes de passar para a próxima. A ordem é:
+
+1. O que precisa ser cortado sempre (erros, silêncios, repetições, tomadas abandonadas).
+2. A legenda: fonte, cores, como ela entra e como ela sai.
+3. Os títulos e as palavras de destaque: como aparecem na tela e como saem.
+4. Se eu quero ilustrações, cenas de apoio ou imagens, e em que momentos.
+5. Se eu quero efeitos sonoros e em que momento cada um entra.
+6. Onde você salva o vídeo pronto e em que qualidade.
+
+No final, me mostre tudo escrito numa página só para eu aprovar.</pre></div></div><div class="passo"><div class="p-cab"><span class="p-n">3</span><h3>Transformar em plugin seu</h3></div><p class="p-txt">Quando o template estiver aprovado, peça para guardar tudo em código num plugin só seu. Daí em diante você só diz: edita este vídeo no meu estilo.</p><div class="pr"><div class="pr-top"><div><b>Criar o plugin do meu estilo de vídeo</b><span>no Claude Code, depois de aprovar o template</span></div><button class="cp" type="button">Copiar</button></div><pre>Pegue tudo o que eu defini para o meu template de vídeo e crie um plugin só meu, salvo em código, chamado [nome-da-minha-marca]-video. Dentro dele, guarde a legenda, as fontes, as cores, as regras de corte, o estilo dos títulos, os efeitos sonoros e a pasta e a qualidade de saída.
+
+Deixe pronto para eu usar assim: "edita este vídeo no meu estilo". Me diga em passos numerados como eu instalo o plugin e como eu peço um vídeo novo.</pre></div></div><div style="height:6px"></div><div class="gancho"><span class="et-gancho">No plano de 4 semanas</span><p>Vídeo é onde a maioria desiste na primeira semana. No plano, na semana 4, eu edito o seu vídeo com você até o seu estilo ficar salvo. <a href="#plano">Ver o plano de 4 semanas &rarr;</a></p></div></div></section><section class="faixa escura" id="metricool"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">04</span>Parte 4</p><h2>As suas redes com o Metricool</h2><p class="abre-sub">Com o Metricool conectado, o Claude enxerga os seus números de verdade. Ele analisa, monta a estratégia e agenda, sempre com a sua aprovação.</p><div class="chips"><span>conectar</span><span>analisar</span><span>estratégia</span><span>agendar</span></div></div></div><div class="rs-grid"><div class="rs"><span class="tile "><img src="../materiais/img/fl-toolbox.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Conectar</b><p>Em Personalização, Conectores, procure o Metricool e entre com a sua conta. Depois ele enxerga os seus perfis.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-chat.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Analisar</b><p>Peça para ele olhar os seus últimos posts: o que funcionou, o que não funcionou e por quê.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-book.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Estratégia de crescimento</b><p>Com a análise pronta, ele monta o plano dos próximos 30 dias com formatos, temas e horários.</p></div></div><div class="rs"><span class="tile "><img src="../materiais/img/fl-calendar.svg" width="32" height="32" alt="" loading="lazy"></span><div><b>Agendar</b><p>Ele agenda os posts no Metricool. Antes, ele mostra a lista e espera o seu sim.</p></div></div></div><div class="passo"><div class="p-cab"><span class="p-n">1</span><h3>Conectar o Metricool</h3></div><p class="p-txt">Cole o pedido e siga o que ele disser. No fim, ele confirma quais perfis está enxergando.</p><div class="pr"><div class="pr-top"><div><b>Conectar o Metricool</b><span>copie e cole</span></div><button class="cp" type="button">Copiar</button></div><pre>Quero conectar o Metricool ao Claude. Me guie em passos curtos, um de cada vez, até o conector estar ligado. Quando terminar, confirme se você está enxergando as minhas contas e me diga quais perfis aparecem.</pre></div></div><div class="passo"><div class="p-cab"><span class="p-n">2</span><h3>Analisar os últimos posts</h3></div><div class="pr"><div class="pr-top"><div><b>Analisar os meus últimos posts</b><span>depois de conectar</span></div><button class="cp" type="button">Copiar</button></div><pre>Olhe os meus últimos 30 posts no Instagram pelo Metricool.
+
+Me diga: quais foram os 5 que mais funcionaram e por quê, quais foram os 5 que menos funcionaram, que horários e formatos trazem mais resultado e o que eu repito sem perceber. Use só os números que você enxergar. Onde faltar número, diga que faltou, não invente.</pre></div><div class="av"><p><b>Importante:</b> ele só pode usar os números que enxergar. Se faltar dado, ele precisa dizer, não inventar.</p></div></div><div class="passo"><div class="p-cab"><span class="p-n">3</span><h3>Montar a estratégia de crescimento</h3></div><div class="pr"><div class="pr-top"><div><b>Estratégia dos próximos 30 dias</b><span>na mesma conversa da análise</span></div><button class="cp" type="button">Copiar</button></div><pre>Com base nessa análise, monte a minha estratégia de crescimento para os próximos 30 dias: quantos posts por semana, de que formato, sobre quais temas, em que horários e qual é a única métrica que eu devo acompanhar. Escreva em português simples e termine com as 3 primeiras ações para esta semana.</pre></div></div><div class="passo"><div class="p-cab"><span class="p-n">4</span><h3>Agendar os posts</h3></div><div class="pr"><div class="pr-top"><div><b>Agendar com o meu sim</b><span>ele só agenda depois do seu sim</span></div><button class="cp" type="button">Copiar</button></div><pre>Agende no Metricool estes posts para os melhores horários que você encontrou: [cole aqui os textos ou me diga os arquivos].
+
+Antes de agendar qualquer um, me mostre uma lista com data, hora, perfil e o texto de cada post, e espere o meu sim. Só agende depois que eu confirmar.</pre></div></div><div style="height:6px"></div><div class="gancho"><span class="et-gancho">No plano de 4 semanas</span><p>Aqui o Claude passa a trabalhar com os seus números reais. No plano, na semana 2, eu conecto as suas redes com você, puxamos os relatórios e montamos a sua estratégia. <a href="#plano">Ver o plano de 4 semanas &rarr;</a></p></div></div></section><section class="faixa clara" id="materiais"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">05</span>Parte 5</p><h2>Materiais para baixar</h2><p class="abre-sub">Três arquivos. O primeiro você usa agora. Os outros dois são bônus de quem fez a imersão.</p><div class="chips"><span>3 arquivos</span><span>2 bônus</span></div></div></div><div class="dls"><a class="dl" href="arquivos/cerebro-da-marca.zip" download><span class="dl-tile tile"><img src="../materiais/img/fl-document_text.svg" width="34" height="34" alt=""></span><span class="dl-tx"><b>Pasta do cérebro da marca</b><small>6 arquivos modelo. Você sobe no projeto e o Claude preenche com você, em uma entrevista.</small></span><span class="dl-bt">Baixar</span></a><a class="dl" href="arquivos/skill-escrever-carrosseis.zip" download><span class="bonus">bônus</span><span class="dl-tile tile"><img src="../materiais/img/fl-toolbox.svg" width="34" height="34" alt=""></span><span class="dl-tx"><b>Skill de escrever carrosséis</b><small>A skill que a Dani usa. Escreve o carrossel do card 1 ao 10, com legenda, no seu jeito de falar.</small></span><span class="dl-bt">Baixar</span></a><a class="dl" href="arquivos/plugin-video-edit.zip" download><span class="bonus">bônus</span><span class="dl-tile tile"><img src="../materiais/img/fl-code.svg" width="34" height="34" alt=""></span><span class="dl-tx"><b>Plugin video-edit</b><small>Edita o seu vídeo no Claude Code: corta erros, legenda, manchete, efeitos e trilha. Vem com o Remotion.</small></span><span class="dl-bt">Baixar</span></a></div><div class="passo"><div class="p-cab"><span class="p-n">1</span><h3>Pasta do cérebro: como usar</h3></div><p class="p-txt">É a pasta que você sobe dentro do projeto da sua marca. Ela dá ao Claude a estrutura para aprender quem você é. Use junto com o pedido de entrevista da Parte 1.</p><ol class="lista-n"><li>Baixe, descompacte e abra a pasta cerebro.</li><li>No projeto, clique no <b>+</b>, em <b>Adicionar ao projeto</b>, e escolha os 6 arquivos.</li><li>Cole o pedido da entrevista (Parte 1) e responda falando.</li></ol></div><div class="passo"><div class="p-cab"><span class="p-n">2</span><h3>Skill de escrever carrosséis</h3></div><p class="p-txt"><span class="bonus">bônus</span> &nbsp;Você diz o assunto e ela escreve o carrossel inteiro, card por card, com legenda. Ela usa os mecanismos que a Dani usa nos próprios posts. Quanto melhor o seu cérebro, melhor o resultado.</p><ol class="lista-n"><li>Baixe o arquivo da skill.</li><li>No menu da esquerda, clique em <b>Personalização</b> e abra <b>Skills</b>.</li><li>Clique no <b>+</b> e escolha enviar uma skill. Envie o arquivo .zip.</li><li>Cole o pedido abaixo para testar.</li></ol><div class="pr"><div class="pr-top"><div><b>Testar a skill de carrosséis</b><span>depois de instalar</span></div><button class="cp" type="button">Copiar</button></div><pre>Acabei de instalar a skill escrever-carrossel. Confirme que ela está ativa e me diga em três linhas o que ela faz.
+
+Depois faça um teste: escreva um carrossel de 8 cards sobre [um assunto do meu trabalho], para [o meu público], no meu jeito de falar. Entregue do card 1 ao 8 e a legenda.</pre></div></div><div class="passo"><div class="p-cab"><span class="p-n">3</span><h3>Plugin video-edit</h3></div><p class="p-txt"><span class="bonus">bônus</span> &nbsp;Para editar vídeo no Claude Code. Você grava, ele corta, legenda e entrega no seu estilo. Ele já traz o Remotion dentro. Instalação e teste estão na Parte 3.</p><ol class="lista-n"><li>Baixe e descompacte o arquivo. Vai aparecer a pasta dl-video-edit-instalador.</li><li>Abra o Claude Code.</li><li>Cole o pedido de instalação da Parte 3 com o caminho da pasta.</li><li>Cole o pedido de teste e depois o de criar o plugin do seu estilo.</li></ol></div></div></section><section class="faixa escura" id="plano"><div class="wrap"><div class="abre"><div class="abre-tx"><p class="abre-eb"><span class="abre-n">06</span>Parte 6</p><h2>Hoje você viu o caminho. Agora imagine andar nele comigo.</h2><p class="abre-sub">Em 4 semanas eu fico do seu lado montando isso no seu negócio, com os seus textos, as suas cores e o seu jeito. Você sai com o Claude funcionando de verdade, não só com anotação de aula.</p></div></div><div class="sem"><div><span>1</span><b>O seu cérebro no Claude</b><p>A entrevista, o seu design system e o plugin que pensa como você. É o que faz todo o resto sair com a sua cara.</p></div><div><span>2</span><b>As suas redes e os seus números</b><p>Redes ligadas, relatórios puxados, estratégia montada e concorrentes olhadas, com os seus números reais.</p></div><div><span>3</span><b>Carrosséis, páginas e apresentações</b><p>Referência modelada, os seus templates prontos e a skill de copy instalada. Você pede e sai na sua cara.</p></div><div><span>4</span><b>Vídeo</b><p>O seu vídeo editado, os conectores de vídeo e vídeo criado com o Higgsfield, no seu estilo salvo.</p></div></div><p class="faixa-eb">O que você leva junto</p><div class="leva"><div><img src="../materiais/img/fl-calendar.svg" alt="">Um encontro por semana, com a gravação guardada na sua área</div><div><img src="../materiais/img/fl-book.svg" alt="">O passo a passo de cada semana, com o pedido pronto para copiar</div><div><img src="../materiais/img/fl-toolbox.svg" alt="">Os conectores do seu nicho e o Claude como assistente que avisa sem você pedir</div><div><img src="../materiais/img/fl-chat.svg" alt="">A Dani por perto para tirar a dúvida que travar o seu caso</div></div><div class="obj"><b>Sozinha ou comigo?</b><p>Sozinha, você aprende cada peça e fica com a pergunta mais difícil: por onde eu começo no meu negócio?</p><p>Comigo, a ordem já está pronta. Cada semana é um passo curto, com o que fazer, onde clicar e o pedido pronto. No fim das 4 semanas o seu cérebro, o seu design system e o seu plugin estão no ar, trabalhando para você.</p></div><a class="zap-bt" id="zap" href="https://wa.me/5569999792876?text=quero%20entrar%20no%20plano%20de%20acompanhamento%20de%204%20semanas" target="_blank" rel="noopener"><img src="../materiais/img/si-whatsapp.svg" alt="">Quero entrar no plano de 4 semanas</a><p class="zap-nota">Abre o WhatsApp da Dani com a mensagem pronta. É só enviar.</p></div></section>
+<footer class="faixa escura curta"><div class="wrap"><span class="ass">Dani</span><p>Dani Lemos &middot; @daanylemos<br>Material da Imersão Claude de 21/11</p></div></footer>
+<div class="barra" id="barra"><span>Quero o Claude trabalhando por mim em 4 semanas</span><a href="#plano">Quero o plano</a></div>
+<script>
+document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => {
+  const pre = b.closest('.pr').querySelector('pre');
+  const ok = () => { b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = 'Copiar', 1600) };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado' };
+  try { navigator.clipboard.writeText(pre.innerText).then(ok, sel) } catch (e) { sel() }
+}));
+const abas = document.querySelector('.abas'), hero = document.querySelector('.hero'), barra = document.getElementById('barra'), plano = document.getElementById('plano');
+const naTela = () => {
+  const y = scrollY, h = hero ? hero.offsetHeight : 400;
+  abas.classList.toggle('on', y > h - 80);
+  const r = plano.getBoundingClientRect();
+  const noPlano = r.top < innerHeight * .6 && r.bottom > 0;
+  barra.classList.toggle('on', y > h && !noPlano);
+};
+addEventListener('scroll', naTela, { passive: true }); naTela();
+const links = [...abas.querySelectorAll('a')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => {
+  const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('at', on); if (on) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }) }),
+  { rootMargin: '-40% 0px -55% 0px' });
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+</script>
+</body>
+</html>
