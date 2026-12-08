@@ -39,6 +39,7 @@ que tem gerador de outra pessoa.
 | `/claude-do-zero/` `/criar-robos/` `/social-media/` | Páginas de venda do Claude do Zero, variações A, B e C do teste de anúncio (mesmo checkout, `utm_content` A, B, C) | público, tráfego pago |
 | `/diario/` | MAPA 20K, a edição viva | público |
 | `/mapa/` | aviso de que o Diário mudou de endereço | público |
+| `/mapa-de-conteudo/` | Mapa de Conteúdo, isca: quiz de 10 perguntas, tipo de perfil, placar, 10 ganchos e comando para o Claude. O cadastro vai pela função `mapa-lead` para `dlestudio.mapa_leads` e `dlestudio.leads`. Gerador: `build.py` em produto-entrada/mapa-isca (Project Files) | público |
 | `/grade/` | Grade viva, @daanylemos | interno |
 | `/agenda/` `/cerebro/` `/codigos/` `/drive/` `/pauta/` `/plugin/` `/prompt/` `/reuniao/` `/skill/` | páginas de isca, uma por material grátis | público |
 
