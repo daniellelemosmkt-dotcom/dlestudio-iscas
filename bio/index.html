@@ -20,8 +20,9 @@ a{color:inherit;text-decoration:none}
 .b{display:block;position:relative;overflow:hidden;height:186px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(20,4,11,.55);margin-bottom:14px;box-shadow:0 16px 32px -20px rgba(0,0,0,.8);transition:transform .15s}
 .b:active{transform:scale(.985)}
 .in{position:relative;z-index:2;padding:20px 18px;max-width:62%;height:100%;display:flex;flex-direction:column;justify-content:center}
-.tag{font-size:11px;font-weight:400;color:rgba(255,255,255,.8);margin-bottom:8px;white-space:nowrap}
-.tag b{font-weight:600;color:#F7A8C4}
+.tag{align-self:flex-start;font-size:11px;font-weight:500;color:#2a0716;background:#F7A8C4;border-radius:6px;padding:4px 9px;margin-bottom:10px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(247,168,196,.6)}
+.tag b{font-weight:700}
+.b.com .tag{background:#fff;box-shadow:0 4px 12px -4px rgba(255,255,255,.4)}
 h2{font-weight:400;font-size:16px;line-height:1.22;letter-spacing:-.3px}
 h2 strong{font-weight:600;color:#F7A8C4}
 .sub{font-size:11px;line-height:1.45;color:rgba(255,255,255,.72);margin-top:6px}
@@ -31,8 +32,10 @@ h2 strong{font-weight:600;color:#F7A8C4}
 .b.quiz:after,.b.com:after{display:none}
 .vis{position:absolute;z-index:0;top:0;right:0;bottom:0;width:46%}
 .vis img{width:100%;height:100%;object-fit:cover;display:block}
-.fone{position:absolute;z-index:0;right:14px;top:44px;width:108px;border-radius:16px;border:4px solid #0d0206;overflow:hidden;box-shadow:-8px 10px 26px rgba(0,0,0,.5)}
+.fone{position:absolute;z-index:0;width:86px;border-radius:13px;border:3px solid #0d0206;overflow:hidden;box-shadow:-8px 10px 26px rgba(0,0,0,.5)}
 .fone img{width:100%;display:block}
+.f1{right:64px;top:72px}
+.f2{right:12px;top:58px;transform:rotate(5deg)}
 .chat{position:absolute;z-index:0;right:12px;top:50%;transform:translateY(-50%);width:124px;display:flex;flex-direction:column;gap:6px}
 .wa{width:30px;height:30px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;align-self:flex-end}
 .bl{background:#fff;color:#2b1a20;font-size:10px;line-height:1.32;border-radius:12px 12px 12px 3px;padding:7px 9px}
@@ -52,7 +55,7 @@ footer{color:rgba(255,255,255,.45);text-align:center;font-size:11px;padding:0 0 
 </header>
 
 <a class="b quiz" href="../mapa-de-conteudo/">
-<div class="fone"><img src="quiz.jpg" alt=""></div>
+<div class="fone f2"><img src="ganchos.jpg" alt=""></div><div class="fone f1"><img src="quiz.jpg" alt=""></div>
 <div class="in">
 <div class="tag">🎁 <b>Tenho</b> um presente gratuito para você</div>
 <h2>Responda em 2 minutos e descubra <strong>que conteúdo criar</strong> para o seu perfil crescer</h2>
