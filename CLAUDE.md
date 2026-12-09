@@ -40,7 +40,7 @@ que tem gerador de outra pessoa.
 | `/diario/` | MAPA 20K, a edição viva | público |
 | `/mapa/` | aviso de que o Diário mudou de endereço | público |
 | `/mapa-de-conteudo/` | Mapa de Conteúdo, isca: quiz de 10 perguntas, tipo de perfil, placar, 10 ganchos e comando para o Claude. O cadastro vai pela função `mapa-lead` para `dlestudio.mapa_leads` e `dlestudio.leads`. Gerador: `build.py` em produto-entrada/mapa-isca (Project Files) | público |
-| `/bio/` | Link da bio do Instagram @daanylemos: quiz do Mapa, comunidade Modo Automático e acompanhamento (WhatsApp) | público |
+| `/bio/` | Link da bio do Instagram @daanylemos: quiz do Mapa, Kit de Conteúdo com Claude e comunidade Modo Automático | público |
 | `/grade/` | Grade viva, @daanylemos | interno |
 | `/agenda/` `/cerebro/` `/codigos/` `/drive/` `/pauta/` `/plugin/` `/prompt/` `/reuniao/` `/skill/` | páginas de isca, uma por material grátis | público |
 
