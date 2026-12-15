@@ -42,6 +42,7 @@ que tem gerador de outra pessoa.
 | `/mapa-de-conteudo/` | Mapa de Conteúdo, isca: quiz de 10 perguntas, tipo de perfil, placar, 10 ganchos e comando para o Claude. O cadastro vai pela função `mapa-lead` para `dlestudio.mapa_leads` e `dlestudio.leads`. Gerador: `build.py` em produto-entrada/mapa-isca (Project Files) | público |
 | `/bio/` | Link da bio do Instagram @daanylemos: quiz do Mapa, Kit de Conteúdo com Claude e comunidade Modo Automático | público |
 | `/grade/` | Grade viva, @daanylemos | interno |
+| `/proposta-renata-camila/` | Proposta comercial da DL Marketing para a Dra. Renata Camila e a Clínica Curae (noindex) | cliente, enviada pela Dani |
 | `/agenda/` `/cerebro/` `/codigos/` `/drive/` `/pauta/` `/plugin/` `/prompt/` `/reuniao/` `/skill/` | páginas de isca, uma por material grátis | público |
 
 Pasta nova que entrar aqui, acrescente uma linha nesta tabela no mesmo commit.
