@@ -42,6 +42,8 @@ que tem gerador de outra pessoa.
 | `/mapa-de-conteudo/` | Mapa de Conteúdo, isca: quiz de 10 perguntas, tipo de perfil, placar, 10 ganchos e comando para o Claude. O cadastro vai pela função `mapa-lead` para `dlestudio.mapa_leads` e `dlestudio.leads`. Gerador: `build.py` em produto-entrada/mapa-isca (Project Files) | público |
 | `/bio/` | Link da bio do Instagram @daanylemos: quiz do Mapa, Kit de Conteúdo com Claude e comunidade Modo Automático | público |
 | `/grade/` | Grade viva, @daanylemos | interno |
+| `/kit/` | Página de vendas do Kit de Conteúdo com Claude (R$ 47). O botão da oferta leva ao checkout Eduzz https://chk.eduzz.com/Z0B168879A. Fonte: produto-entrada/90-dias/venda/pagina-vendas-kit.html | público |
+| `/kit-90-dias/` | Área das compradoras do Kit de Conteúdo com Claude (R$ 47, Eduzz 3189742). Login por e-mail e senha no Supabase Funis; o conteúdo vem cifrado em `c.bin` e a chave só sai pela função `kit_area()` para quem comprou. Gerador: gate.py em /home/claude/kit (cópia em produto-entrada/90-dias/acesso/) | compradoras do Kit |
 | `/proposta-renata-camila/` | Proposta comercial da DL Marketing para a Dra. Renata Camila e a Clínica Curae (noindex) | cliente, enviada pela Dani |
 | `/agenda/` `/cerebro/` `/codigos/` `/drive/` `/pauta/` `/plugin/` `/prompt/` `/reuniao/` `/skill/` | páginas de isca, uma por material grátis | público |
 
