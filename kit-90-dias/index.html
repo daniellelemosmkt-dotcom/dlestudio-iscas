@@ -249,6 +249,7 @@ async function abrir(){
  const hashTipo=new URLSearchParams(location.hash.slice(1)).get('type');
  const {data:{session}}=await sb.auth.getSession();
  if(hashTipo==='recovery'&&session){telaNovaSenha();return}
+ if(session&&EMAIL&&CODIGO&&(session.user.email||'').toLowerCase()!==EMAIL){await sb.auth.signOut();telaPrimeiro();return}
  if(session){abrir();return}
  if(EMAIL&&CODIGO){telaPrimeiro();return}
  telaEntrar();
