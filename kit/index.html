@@ -629,4 +629,10 @@ const T=['Crie conteúdos que <em>atraem clientes</em> sem perder tempo.','Trans
 function tit(i,b){document.getElementById('h1').innerHTML=T[i];document.querySelectorAll('.pv button').forEach(x=>x.classList.toggle('on',x===b))}
 const q=new URLSearchParams(location.search).get('t');if(q&&T[q-1]){tit(q-1,document.querySelectorAll('.pv button')[q-1])}
 </script>
+<script>
+(function(){var q=new URLSearchParams(location.search),u=new URLSearchParams();
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k);if(v)u.set(k,v)});
+if([...u.keys()].length){document.querySelectorAll('a[href*="chk.eduzz.com/Z0B168879A"]').forEach(function(a){var x=new URL(a.href);u.forEach(function(v,k){x.searchParams.set(k,v)});a.href=x.toString()});
+history.replaceState(null,'',location.pathname+location.hash)}})();
+</script>
 </body></html>
