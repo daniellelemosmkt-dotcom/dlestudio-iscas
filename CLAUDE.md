@@ -44,6 +44,7 @@ que tem gerador de outra pessoa.
 | `/grade/` | Grade viva, @daanylemos | interno |
 | `/kit/` | Página de vendas do Kit de Conteúdo com Claude (R$ 47). O botão da oferta leva ao checkout Eduzz https://chk.eduzz.com/Z0B168879A. Fonte: produto-entrada/90-dias/venda/pagina-vendas-kit.html | público |
 | `/kit-90-dias/` | Área das compradoras do Kit de Conteúdo com Claude (R$ 47, Eduzz 3189742). Login por e-mail e senha no Supabase Funis; o conteúdo vem cifrado em `c.bin` e a chave só sai pela função `kit_area()` para quem comprou. Gerador: gate.py em /home/claude/kit (cópia em produto-entrada/90-dias/acesso/) | compradoras do Kit |
+| `/clube/` | Página de vendas do Clube Conteúdo e IA (6 meses, 12x de R$ 47 ou R$ 497). Enquanto o produto Eduzz 3190061 não tem entrega, o botão abre o WhatsApp da Dani como lista de interesse. Gerador: build.py em produto-entrada/clube (Project Files), `SITE=1 python3 build.py` | público, tráfego pago |
 | `/proposta-renata-camila/` | Proposta comercial da DL Marketing para a Dra. Renata Camila e a Clínica Curae (noindex) | cliente, enviada pela Dani |
 | `/agenda/` `/cerebro/` `/codigos/` `/drive/` `/pauta/` `/plugin/` `/prompt/` `/reuniao/` `/skill/` | páginas de isca, uma por material grátis | público |
 
